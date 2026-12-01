@@ -18,6 +18,17 @@ import type {
 import { getAppUrl } from "@/lib/env";
 import type { SettingsPatchInput } from "@/lib/validation/admin";
 
+const DEFAULT_CONTACT_EMAIL = "hello@glow-ratio.vercel.app";
+
+/** The `.local` placeholder is not a real inbox, so it is never shown on the site. */
+function resolveContactEmail(value?: string | null): string {
+  const trimmed = (value ?? "").trim();
+  if (!trimmed || trimmed.toLowerCase().endsWith(".local")) {
+    return DEFAULT_CONTACT_EMAIL;
+  }
+  return trimmed;
+}
+
 export type SiteSettingsView = {
   id: string;
   brandName: string;
@@ -43,7 +54,7 @@ export function defaultSettingsView(): SiteSettingsView {
     tagline: "Your Features. Your Potential.",
     logoUrl: "",
     websiteUrl: getAppUrl(),
-    contactEmail: DEFAULT_EMAIL_SETTINGS.fromAddress || "hello@glowratio.app",
+    contactEmail: resolveContactEmail(DEFAULT_EMAIL_SETTINGS.fromAddress),
     socialLinks: { ...DEFAULT_SOCIAL_LINKS },
     waitlistEnabled: true,
     referralRewardsEnabled: false,
@@ -91,7 +102,7 @@ export function toSettingsView(doc: SettingsDoc): SiteSettingsView {
     tagline: doc.tagline || defaults.tagline,
     logoUrl: doc.logoUrl || "",
     websiteUrl: doc.websiteUrl || defaults.websiteUrl,
-    contactEmail: doc.contactEmail || defaults.contactEmail,
+    contactEmail: resolveContactEmail(doc.contactEmail || defaults.contactEmail),
     socialLinks: { ...defaults.socialLinks, ...(doc.socialLinks ?? {}) },
     waitlistEnabled: doc.waitlistEnabled ?? true,
     referralRewardsEnabled: doc.referralRewardsEnabled ?? false,

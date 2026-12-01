@@ -68,7 +68,7 @@ export async function sendEmail(options: {
     } catch {
       from = {
         fromName: process.env.EMAIL_FROM_NAME || "GLOWRATIO",
-        fromAddress: process.env.EMAIL_FROM_ADDRESS || "hello@glowratio.local",
+        fromAddress: process.env.EMAIL_FROM_ADDRESS || "hello@glow-ratio.vercel.app",
         replyTo: process.env.EMAIL_REPLY_TO || "",
       };
     }

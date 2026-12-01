@@ -66,7 +66,7 @@ const SiteSettingsSchema = new Schema<ISiteSettings>(
     tagline: { type: String, default: "Your Features. Your Potential.", maxlength: 200 },
     logoUrl: { type: String, default: "", maxlength: 500 },
     websiteUrl: { type: String, default: "", maxlength: 500 },
-    contactEmail: { type: String, default: "hello@glowratio.app", maxlength: 320 },
+    contactEmail: { type: String, default: "hello@glow-ratio.vercel.app", maxlength: 320 },
     socialLinks: {
       type: new Schema(
         {

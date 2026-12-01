@@ -12,7 +12,7 @@ const CHIPS = ["Facial symmetry", "Eye analysis", "Personal routines"];
 
 export function Hero({ content }: { content: SiteContent }) {
   return (
-    <section id="top" className="relative overflow-hidden pb-20 pt-32 sm:pt-40 lg:pb-28">
+    <section className="relative overflow-hidden pb-20 pt-32 sm:pt-40 lg:pb-28">
       <div className="absolute inset-0 -z-10 bg-radial-gold" aria-hidden="true" />
       <div className="absolute inset-0 -z-10 bg-grid [mask-image:linear-gradient(to_bottom,black,transparent_78%)]" aria-hidden="true" />
       <div

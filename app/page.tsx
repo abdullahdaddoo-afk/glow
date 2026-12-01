@@ -10,6 +10,7 @@ import { AppPreview } from "@/components/marketing/AppPreview";
 import { Transformations } from "@/components/marketing/Transformations";
 import { FaqAccordion } from "@/components/marketing/FaqAccordion";
 import { JoinSection } from "@/components/marketing/JoinSection";
+import { FinalCta } from "@/components/marketing/FinalCta";
 import { SiteFooter } from "@/components/marketing/SiteFooter";
 import { getCachedSiteSettings } from "@/lib/settings/cached";
 import { getCampaignSnapshotCached } from "@/lib/campaign/snapshot-safe";
@@ -68,6 +69,12 @@ export default async function HomePage() {
       />
 
       <main>
+        <div id="top">
+          <Suspense fallback={<JoinSkeleton />}>
+            <JoinLive showCounter={settings.campaignDisplaySettings.showCounter} />
+          </Suspense>
+        </div>
+
         <Hero content={content} />
         {settings.campaignDisplaySettings.showFoundingSection ? (
           <Suspense fallback={<FoundingSkeleton />}>
@@ -82,13 +89,14 @@ export default async function HomePage() {
         <AppPreview />
         <Transformations />
         <FaqAccordion faqs={content.faqs} />
-        <Suspense fallback={<JoinSkeleton />}>
-          <JoinLive
-            content={content}
-            showCounter={settings.campaignDisplaySettings.showCounter}
-            showFinalCta={settings.campaignDisplaySettings.showFinalCta}
-          />
-        </Suspense>
+        {settings.campaignDisplaySettings.showFinalCta ? (
+          <Suspense fallback={null}>
+            <FinalCtaLive
+              content={content}
+              showCounter={settings.campaignDisplaySettings.showCounter}
+            />
+          </Suspense>
+        ) : null}
       </main>
 
       <SiteFooter settings={settings} />
@@ -114,25 +122,22 @@ async function FoundingLive({
   );
 }
 
-async function JoinLive({
+async function JoinLive({ showCounter }: { showCounter: boolean }) {
+  await connection();
+  const snapshot = await getCampaignSnapshotCached();
+  return <JoinSection snapshot={snapshot} showCounter={showCounter} />;
+}
+
+async function FinalCtaLive({
   content,
   showCounter,
-  showFinalCta,
 }: {
   content: SiteContent;
   showCounter: boolean;
-  showFinalCta: boolean;
 }) {
   await connection();
   const snapshot = await getCampaignSnapshotCached();
-  return (
-    <JoinSection
-      snapshot={snapshot}
-      content={content}
-      showCounter={showCounter}
-      showFinalCta={showFinalCta}
-    />
-  );
+  return <FinalCta snapshot={snapshot} content={content} showCounter={showCounter} />;
 }
 
 function FoundingSkeleton() {

@@ -173,7 +173,7 @@ export const DEFAULT_SEO: SiteSeoSettings = {
 
 export const DEFAULT_EMAIL_SETTINGS: EmailSettings = {
   fromName: process.env.EMAIL_FROM_NAME || "GLOWRATIO",
-  fromAddress: process.env.EMAIL_FROM_ADDRESS || "hello@glowratio.local",
+  fromAddress: process.env.EMAIL_FROM_ADDRESS || "hello@glow-ratio.vercel.app",
   replyTo: process.env.EMAIL_REPLY_TO || "",
 };
 
