@@ -22,11 +22,12 @@ export function JoinSection({
   const waitlistEnabled = snapshot?.waitlistEnabled ?? true;
 
   return (
-    <section id="join" className="relative pb-20 pt-32 sm:pb-28 sm:pt-40">
+    <section id="join" className="relative pb-14 pt-28 sm:pb-16 sm:pt-32">
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 lg:grid-cols-[1fr_0.9fr] lg:items-center lg:px-8">
         <div>
           <SectionHeading
             align="left"
+            titleAs="h1"
             eyebrow="Early access"
             title={
               <>

@@ -164,7 +164,7 @@ function FoundingSkeleton() {
 
 function JoinSkeleton() {
   return (
-    <section className="border-t border-line/60 py-20 sm:py-28">
+    <section className="pb-14 pt-28 sm:pb-16 sm:pt-32">
       <div className="mx-auto grid w-full max-w-7xl gap-12 px-5 lg:grid-cols-2 lg:px-8">
         <div>
           <div className="h-4 w-32 animate-pulse rounded bg-elevated" />

@@ -12,7 +12,7 @@ const CHIPS = ["Facial symmetry", "Eye analysis", "Personal routines"];
 
 export function Hero({ content }: { content: SiteContent }) {
   return (
-    <section className="relative overflow-hidden pb-20 pt-32 sm:pt-40 lg:pb-28">
+    <section className="relative overflow-hidden pb-16 pt-14 sm:pt-20 lg:pb-24">
       <div className="absolute inset-0 -z-10 bg-radial-gold" aria-hidden="true" />
       <div className="absolute inset-0 -z-10 bg-grid [mask-image:linear-gradient(to_bottom,black,transparent_78%)]" aria-hidden="true" />
       <div
@@ -31,12 +31,12 @@ export function Hero({ content }: { content: SiteContent }) {
             <Sparkles className="h-3 w-3" aria-hidden="true" />
           </div>
 
-          <h1 className="mt-7 font-display text-[2.55rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-fg sm:text-[3.6rem] lg:text-[4.15rem]">
+          <h2 className="mt-7 font-display text-[2.55rem] font-extrabold leading-[1.02] tracking-[-0.035em] text-fg sm:text-[3.6rem] lg:text-[4.15rem]">
             {content.heroHeading}
             <span className="mt-1 block text-gold-gradient">
               {content.heroHeadingAccent}
             </span>
-          </h1>
+          </h2>
 
           <p className="mx-auto mt-6 max-w-xl text-[15px] leading-7 text-muted sm:text-[17px] sm:leading-8 lg:mx-0">
             {content.heroDescription}
